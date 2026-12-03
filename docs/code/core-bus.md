@@ -2,13 +2,14 @@
 
 > **Rôle** — Le bus lui-même : `UniversalJsonBus`, publication/abonnement de `BusMessage` en mémoire.
 
-Dépôt : [jabfy-bus](README.md) · 107 lignes · statut : **actif**
+Dépôt : [jabfy-bus](README.md) · 119 lignes · statut : **actif**
 
 Docstring du module : *Bus pub/sub interne (in-process).*
 
 ## À retenir
 
-- `publish` l.72 : valide, déduplique par `message_id` l.79-82, puis dispatch **synchrone** l.86-98.
+- `publish` l.81 : valide, déduplique par `message_id` l.89-94, puis dispatch **synchrone** l.98-111.
+- La déduplication garde les `dedup_window` derniers identifiants (10 000 par défaut, `DEFAULT_DEDUP_WINDOW` l.28) : la mémoire reste bornée sur un processus qui tourne en continu.
 - Ordre : abonnés dans l'ordre d'abonnement ; si un abonné publie, le nouveau message est traité **avant** de revenir (profondeur d'abord).
 - Conséquence : `publish(command.requested)` revient seulement quand décision, exécution et résultat sont faits.
 - C'est ce qui oblige le journal des runs de jabfy-core à classer les statuts d'étape (`STEP_RANK`).
@@ -17,9 +18,9 @@ Docstring du module : *Bus pub/sub interne (in-process).*
 
 | ligne | élément | note |
 |---|---|---|
-| 26 | `match_pattern()` | Match par segments séparés par des points, `*` = joker. |
-| 43 | classe `Subscription` |  |
-| 49 | classe `UniversalJsonBus` | Bus JSON universel : point de passage unique des messages. — méthodes : `__init__` 52, `subscribe` 59, `unsubscribe` 64, `publish` 72, `history` 103 |
+| 31 | `match_pattern()` | Match par segments séparés par des points, `*` = joker. |
+| 48 | classe `Subscription` |  |
+| 54 | classe `UniversalJsonBus` | Bus JSON universel : point de passage unique des messages. — méthodes : `__init__` 57, `subscribe` 68, `unsubscribe` 73, `publish` 81, `history` 115 |
 
 ## Relations
 

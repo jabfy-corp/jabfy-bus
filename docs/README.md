@@ -57,7 +57,7 @@ Au 26/10/2026 :
 
 - **La V0.0.1 est sur `main`** depuis la fusion de la PR #6 le 26/10 : `authorizer` Guard, admission à usage unique, audit écrit avant l'envoi, type `user_situation`, origines autorisées, actions de position et de mode.
 - L'image conteneur est publiée sur `ghcr.io/jabfy-corp/jabfy-bus` à chaque push sur `main`.
-- 96 tests unitaires, sans réseau ni matériel.
+- 100 tests unitaires, sans réseau ni matériel.
 
 ## Limites connues et TODO
 

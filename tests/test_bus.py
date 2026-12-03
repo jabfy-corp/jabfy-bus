@@ -58,6 +58,7 @@ class TestBus(unittest.TestCase):
         self.bus.publish(msg)
         self.assertEqual(len(received), 1)
 
+
     def test_failing_handler_does_not_block_others(self):
         received = []
 
@@ -83,6 +84,41 @@ class TestBus(unittest.TestCase):
         self.assertEqual(len(self.bus.history()), 3)
         self.assertEqual(len(self.bus.history("command.*")), 2)
         self.assertEqual(len(self.bus.history("command.*", limit=1)), 1)
+
+
+class TestBoundedDeduplication(unittest.TestCase):
+    """La mémoire des doublons est une fenêtre glissante (issue #9)."""
+
+    def test_duplicate_inside_window_still_ignored(self):
+        bus = UniversalJsonBus(dedup_window=3)
+        received = []
+        bus.subscribe("*", received.append)
+        first = make(MessageType.TELEMETRY)
+        bus.publish(first)
+        bus.publish(make(MessageType.TELEMETRY))
+        bus.publish(first)
+        self.assertEqual(len(received), 2)
+
+    def test_window_never_grows_past_its_size(self):
+        bus = UniversalJsonBus(dedup_window=100)
+        for _ in range(1_000):
+            bus.publish(make(MessageType.TELEMETRY))
+        self.assertEqual(len(bus._published_ids), 100)
+
+    def test_id_that_left_the_window_is_accepted_again(self):
+        bus = UniversalJsonBus(dedup_window=2)
+        received = []
+        bus.subscribe("*", received.append)
+        old = make(MessageType.TELEMETRY)
+        bus.publish(old)
+        bus.publish(make(MessageType.TELEMETRY))
+        bus.publish(make(MessageType.TELEMETRY))
+        bus.publish(old)
+        self.assertEqual(len(received), 4)
+
+    def test_invalid_window_rejected(self):
+        with self.assertRaises(ValueError):
+            UniversalJsonBus(dedup_window=0)
 
 
 if __name__ == "__main__":

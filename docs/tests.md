@@ -8,7 +8,7 @@ make test
 python3 -m unittest discover -s tests -v
 ```
 
-96 tests, en moins d'une seconde, sans réseau ni matériel. Sans FastAPI, les 5 tests d'API sont sautés : installer l'extra `api` pour les lancer (`pip install ".[api]"`).
+100 tests, en moins d'une seconde, sans réseau ni matériel. Sans FastAPI, les 5 tests d'API sont sautés : installer l'extra `api` pour les lancer (`pip install ".[api]"`).
 
 ## Ce qui est couvert
 
@@ -17,7 +17,7 @@ Le détail des fichiers de code importés par chaque test est dans la [documenta
 | Fichier | Tests | Ce qui est vérifié |
 |---|---|---|
 | `test_message.py` | 12 | Validation du message v1.0 (type, adapter, action, confiance, `trust_level`), aller-retour JSON, conservation de la valeur brute, `user_situation` |
-| `test_bus.py` | 9 | Motifs d'abonnement, déduplication par `message_id`, isolation d'un abonné en erreur, historique |
+| `test_bus.py` | 13 | Motifs d'abonnement, déduplication par `message_id` dans une fenêtre bornée, isolation d'un abonné en erreur, historique |
 | `test_verification.py` | 15 | Classification du risque (action et domaine), fenêtres horaires y compris après minuit, policies allow/deny, refus par défaut, niveau de confiance, `correlation_id` |
 | `test_admission.py` | 7 | Admission à usage unique, fausse approbation, payload modifié, panne de l'audit ou de l'`authorizer`, journal corrompu |
 | `test_execution.py` | 9 | Traduction MQTT et HTTP, protocole ou transport inconnu, audit de l'exécution, contournement de la vérification |
