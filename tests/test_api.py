@@ -5,7 +5,7 @@ import unittest
 try:
     from fastapi.testclient import TestClient
     from starlette.websockets import WebSocketDisconnect
-except ImportError:  # pragma: no cover - dépendance optionnelle
+except (ImportError, RuntimeError):  # pragma: no cover - extra `test` absent ou incomplet
     TestClient = None
 
 from jabfy_bus.audit.log import AuditLog

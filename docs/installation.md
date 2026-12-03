@@ -11,15 +11,16 @@
 pip install .            # cœur seul
 pip install ".[api]"     # + API HTTP/WebSocket
 pip install ".[all]"     # tous les extras
-make dev                 # installation éditable avec tous les extras
+make dev                 # installation éditable avec tous les extras et l'extra test
 ```
 
 | Extra | Apporte | Nécessaire pour |
 |---|---|---|
 | `mqtt` | `paho-mqtt` ≥ 2.0 | un vrai client MQTT |
-| `api` | `fastapi`, `uvicorn` | `jabfy-bus serve` et les tests d'API |
+| `api` | `fastapi`, `uvicorn` | `jabfy-bus serve` |
 | `modbus` | `pymodbus` ≥ 3.6 | un vrai client Modbus TCP |
 | `yaml` | `PyYAML` | une configuration en `.yaml` |
+| `test` | l'extra `api` et le client HTTP du `TestClient` de FastAPI (`httpx2`, ou `httpx` sur Python 3.10) | les tests d'API |
 
 ## Commandes
 

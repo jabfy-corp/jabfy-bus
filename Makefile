@@ -15,7 +15,7 @@ install:
 	$(PYTHON) -m pip install .
 
 dev:
-	$(PYTHON) -m pip install -e ".[all]"
+	$(PYTHON) -m pip install -e ".[all,test]"
 
 clean:
 	rm -rf build dist *.egg-info .ruff_cache
