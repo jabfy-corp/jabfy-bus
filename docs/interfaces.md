@@ -90,7 +90,7 @@ bus.publish(new_message(
 
 | Élément | Rôle |
 |---|---|
-| `UniversalJsonBus(history_size=500)` | `publish(message)`, `subscribe(pattern, handler)`, `history(pattern, limit)`. Motifs : `*`, `command.*`, type exact. |
+| `UniversalJsonBus(history_size=500, dedup_window=10_000)` | `publish(message)`, `subscribe(pattern, handler)`, `history(pattern, limit)`. Motifs : `*`, `command.*`, type exact. Un `message_id` déjà vu parmi les `dedup_window` derniers est ignoré. |
 | `VerificationEngine(bus, policies=..., authorizer=..., audit=...)` | Décide pour chaque `command.requested`. Avec un `authorizer`, sa décision remplace les policies ; s'il lève une exception, la commande est refusée. |
 | `ExecutionLayer(bus, audit=..., approval_validator=...)` | Exécute les `command.approved`. Avec `approval_validator=engine.consume_approval`, chaque approbation ne sert qu'une fois, pour le message exact. |
 | `register_transport(protocol, fn)` | `fn(target, payload)` envoie la requête native : c'est le seul point de contact avec le réseau. |
