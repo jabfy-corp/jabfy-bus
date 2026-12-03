@@ -26,6 +26,13 @@ api = ["fastapi>=0.110", "uvicorn>=0.29"]
 modbus = ["pymodbus>=3.6"]
 yaml = ["pyyaml>=6.0"]
 all = ["jabfy-bus[mqtt,api,modbus,yaml]"]
+# Client HTTP du TestClient de FastAPI : httpx2 pour Starlette récent (Python ≥ 3.11),
+# httpx pour les versions installées sur Python 3.10.
+test = [
+    "jabfy-bus[api]",
+    "httpx2>=2.0; python_version >= '3.11'",
+    "httpx>=0.27; python_version < '3.11'",
+]
 
 [project.scripts]
 jabfy-bus = "jabfy_bus.cli:main"
