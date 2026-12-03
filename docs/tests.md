@@ -8,7 +8,7 @@ make test
 python3 -m unittest discover -s tests -v
 ```
 
-100 tests, en moins d'une seconde, sans réseau ni matériel. Sans FastAPI, les 5 tests d'API sont sautés : installer l'extra `api` pour les lancer (`pip install ".[api]"`).
+100 tests, en moins d'une seconde, sans réseau ni matériel. Sans l'extra `test`, les 5 tests d'API sont sautés : l'installer pour les lancer (`pip install ".[test]"`), comme le fait la CI.
 
 ## Ce qui est couvert
 
@@ -26,16 +26,15 @@ Le détail des fichiers de code importés par chaque test est dans la [documenta
 | `test_zigbee2mqtt.py` | 6 | Un message par expose, inversion de `contact`, payload brut conservé, inventaire du bridge |
 | `test_modbus.py` | 9 | Échelle des registres, double opt-in pour l'écriture, registre en panne qui ne bloque pas les autres |
 | `test_simulation.py` | 6 | Appareils simulés et pipeline complet en simulation |
-| `test_api.py` | 5 | CORS et origines WebSocket (nécessite FastAPI) |
+| `test_api.py` | 5 | CORS et origines WebSocket (nécessite l'extra `test`) |
 
 ## CI
 
 Le workflow `.github/workflows/ci.yml` tourne à chaque pull request vers `main` et à chaque push sur `main` :
 
-1. les tests, sur Python 3.10, 3.11 et 3.12 ;
-2. la démo `jabfy-bus demo --steps 10`, qui échoue si la lampe ne s'allume pas.
-
-La CI n'installe aucun extra : les tests d'API y sont donc sautés. C'est dans les [TODO](README.md).
+1. l'installation de l'extra `test`, puis une vérification que le client de test de FastAPI s'importe : sans elle, une dépendance manquante ferait sauter les tests d'API sans bruit ;
+2. les tests, sur Python 3.10, 3.11 et 3.12, tests d'API compris ;
+3. la démo `jabfy-bus demo --steps 10`, qui échoue si la lampe ne s'allume pas.
 
 ## Écrire un test
 

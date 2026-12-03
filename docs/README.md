@@ -62,11 +62,10 @@ Au 26/10/2026 :
 ## Limites connues et TODO
 
 - [ ] `jabfy-bus serve` lit la configuration, mais ne démarre ni les adapters ni les policies qu'elle contient, et n'enregistre aucun transport. L'API servie reste vide tant que rien ne publie sur le bus.
-- [ ] La CI n'installe pas FastAPI : les 5 tests d'API (CORS, origines WebSocket) y sont sautés.
 - [ ] `jabfy-bus validate` sur un fichier introuvable affiche une trace Python au lieu d'un message d'erreur.
 - [ ] Pas encore de validation humaine pour les commandes `high` et `critical` : Guard peut refuser, mais personne ne confirme.
 - [ ] L'adapter CoAP est un squelette, sans transport.
-- [ ] Des adapters sont en cours sur des branches non fusionnées depuis juillet : `feat/home-assistant-bridge`, `feat/matter-adapter`, `feat/opcua-adapter`, `feat/ble-presence`, `feat/capability-discovery`.
+- [ ] Deux brouillons attendent sur des branches non fusionnées depuis juillet : `feat/matter-adapter` (Matter, P1) et `feat/capability-discovery`.
 - [ ] Générer la doc de référence des messages à partir de `schemas/`.
 
 Suite du travail : [Roadmap](roadmap.md).
